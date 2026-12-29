@@ -4,7 +4,8 @@ from rest_framework import status
 
 from .models import Product, Category, Review
 from .serializers import (ProductSerializer, ReviewSerializer, CategorySerializer,
-                          ProductDetailSerializer, ReviewDetailSerializer, CategoryDetailSerializer)
+                          ProductDetailSerializer, ReviewDetailSerializer, CategoryDetailSerializer,
+                          ProductReviewSerializer)
 
 @api_view(['GET'])
 def category_detail_view(request, id):
@@ -39,6 +40,12 @@ def product_detail_view(request, id):
 def product_list_view(request):
     products = Product.objects.all()
     data = ProductSerializer(products, many=True).data
+    return Response(data=data)
+
+@api_view(['GET'])
+def product_reviews_list_view(request):
+    products = Product.objects.all()
+    data = ProductReviewSerializer(products, many=True).data
     return Response(data=data)
 
 @api_view(['GET'])
